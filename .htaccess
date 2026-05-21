@@ -1,0 +1,25 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /hbh-website/Website/
+
+# (Exclusion removed to allow clean URLs in admin)
+
+
+# 1. Specific Rule for Property Details
+# Matches /properties-details/slug-name
+RewriteRule ^properties-details/([a-zA-Z0-9_-]+)/?$ properties-details.php?slug=$1 [QSA,NC,L]
+
+# Specific Rule for Blog Details
+# Matches /blog-details/slug-name
+RewriteRule ^blog-details/([a-zA-Z0-9_-]+)/?$ blog-details.php?slug=$1 [QSA,NC,L]
+
+# 2. Remove .php extension for GET requests
+# Redirect /page.php to /page
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# 3. Internal rewrite: /page to /page.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*?)/?$ $1.php [NC,L]

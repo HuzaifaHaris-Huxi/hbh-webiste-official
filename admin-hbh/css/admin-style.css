@@ -1,0 +1,362 @@
+:root {
+    --sidebar-width: 260px;
+    --primary: #1a1a1a;
+    --accent: #c5a059;
+    --bg: #f4f7f6;
+    --white: #ffffff;
+    --text: #2d3436;
+    --border: #dfe6e9;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --gray: #636e72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--primary);
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 0 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: padding 0.3s ease, justify-content 0.3s ease;
+}
+
+.sidebar-header h2 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+.sidebar-header h2 span {
+    color: var(--accent);
+}
+
+/* Sidebar Toggle Button styling */
+.sidebar-toggle-btn {
+    background: none;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 5px 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: var(--accent);
+}
+
+.nav-links {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    color: #a4b0be;
+    text-decoration: none;
+    transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s, background 0.3s, border-left-color 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.nav-links li a i {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+    min-width: 20px;
+    text-align: center;
+    transition: margin 0.3s cubic-bezier(0.4, 0, 0.2, 1), font-size 0.3s;
+}
+
+.nav-links li a span {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    color: white;
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--accent);
+}
+
+.sidebar-footer {
+    padding: 1rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-btn {
+    color: #ff4757;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s, justify-content 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-btn i {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+    min-width: 20px;
+    text-align: center;
+    transition: margin 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-btn span {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    color: #ff6b81;
+}
+
+/* Collapsed Sidebar overrides */
+body.sidebar-collapsed {
+    --sidebar-width: 70px;
+}
+
+body.sidebar-collapsed .sidebar-header {
+    padding: 0;
+    justify-content: center;
+}
+
+body.sidebar-collapsed .sidebar-header h2 {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    margin: 0;
+    pointer-events: none;
+}
+
+body.sidebar-collapsed .nav-links li a {
+    padding: 1rem 0;
+    justify-content: center;
+}
+
+body.sidebar-collapsed .nav-links li a i {
+    margin-right: 0;
+    font-size: 1.2rem;
+}
+
+body.sidebar-collapsed .nav-links li a span {
+    display: none;
+    opacity: 0;
+}
+
+body.sidebar-collapsed .sidebar-footer {
+    padding: 1rem 0;
+}
+
+body.sidebar-collapsed .logout-btn {
+    justify-content: center;
+}
+
+body.sidebar-collapsed .logout-btn i {
+    margin-right: 0;
+    font-size: 1.2rem;
+}
+
+body.sidebar-collapsed .logout-btn span {
+    display: none;
+    opacity: 0;
+}
+
+/* Main Content Styles */
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    padding: 2rem;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.welcome-msg h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.welcome-msg p {
+    color: var(--gray);
+    margin-top: 0.5rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+/* Table Styles */
+.table-container {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--gray);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Badges */
+.badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-active { background: rgba(46, 204, 113, 0.1); color: var(--success); }
+.badge-inactive { background: rgba(231, 76, 60, 0.1); color: var(--danger); }
+.badge-gold { background: rgba(197, 160, 89, 0.1); color: var(--accent); }
+
+/* Forms */
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.full-width { grid-column: span 2; }
+
+.form-group { margin-bottom: 1.2rem; }
+.form-grid .form-group { margin-bottom: 0; }
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: #000; transform: translateY(-2px); }
+
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { opacity: 0.9; transform: translateY(-2px); }
+
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { background: #c0392b; transform: translateY(-2px); }
+
+/* Notifications */
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+.alert-success { background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid rgba(46, 204, 113, 0.2); }
+.alert-error { background: rgba(231, 76, 60, 0.1); color: var(--danger); border: 1px solid rgba(231, 76, 60, 0.2); }
